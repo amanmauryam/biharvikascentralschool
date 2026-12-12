@@ -4,3 +4,22 @@ from django.shortcuts import render
  
 def home(request):
     return render(request, 'pages/home.html') 
+
+def about(request):
+    return render(request, 'pages/about.html')    
+
+
+def academics(request):
+    return render(request, 'pages/academics.html') 
+
+def contact(request):
+    return render(request, 'pages/contact.html') 
+
+def facilities(request):
+    return render(request, 'pages/facilities.html') 
+
+def gallery(request):
+    return render(request, 'pages/gallery.html') 
+
+def notices(request):
+    return render(request, 'pages/notices.html') 
