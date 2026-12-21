@@ -13,37 +13,27 @@
       <div class="container">
         <div class="filter-bar" data-filter-group="gallery" aria-label="Gallery filters">
           <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
-          <button type="button" class="filter-btn" data-filter="campus" aria-pressed="false">Campus</button>
-          <button type="button" class="filter-btn" data-filter="classrooms" aria-pressed="false">Classrooms</button>
-          <button type="button" class="filter-btn" data-filter="activities" aria-pressed="false">Activities</button>
-          <button type="button" class="filter-btn" data-filter="events" aria-pressed="false">Events</button>
+          {% for category in categories %}
+          <button type="button" class="filter-btn" data-filter="{{ category.name|lower }}" aria-pressed="false">{{ category.name|title }}</button>
+          {% endfor %}
         </div>
 
         <div class="gallery-grid" id="gallery-grid">
-          <button type="button" class="gallery-card gallery-item" data-lightbox data-category="campus" data-title="School Campus" data-desc="Authentic campus photograph to be added with school approval." data-image="" data-alt="Placeholder for school campus photograph">
-            <div class="img-placeholder" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>Campus photo</span></div>
-            <figcaption><span class="g-title">School Campus</span><span class="g-cat">Campus</span></figcaption>
+          {% for category in categories %}
+          {% for item in category.gallery.all %}
+          <button type="button" class="gallery-card gallery-item" data-lightbox data-category="{{ category.name|lower }}" data-title="{{ item.title }}" data-desc="{{ item.caption }}" data-image="{{ item.image.url }}" data-alt="{{ item.image.name }}">
+            <div class="img-placeholder" aria-hidden="true">
+              <img
+            src="{{ item.image.url }}"
+            alt="{{ item.caption|default:category.name }}"
+            loading="lazy"
+          />
+              <span>{{ item.title }}</span>
+            </div>
+            <figcaption><span class="g-title">{{ item.title }}</span><span class="g-cat">{{ category.name|title }}</span></figcaption>
           </button>
-          <button type="button" class="gallery-card gallery-item" data-lightbox data-category="classrooms" data-title="Classroom Learning" data-desc="Authentic classroom photograph to be added with school approval." data-image="" data-alt="Placeholder for classroom photograph">
-            <div class="img-placeholder" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>Classroom photo</span></div>
-            <figcaption><span class="g-title">Classroom Learning</span><span class="g-cat">Classrooms</span></figcaption>
-          </button>
-          <button type="button" class="gallery-card gallery-item" data-lightbox data-category="activities" data-title="Student Activities" data-desc="Authentic student activity photograph to be added with school approval." data-image="" data-alt="Placeholder for student activities photograph">
-            <div class="img-placeholder" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>Activity photo</span></div>
-            <figcaption><span class="g-title">Student Activities</span><span class="g-cat">Activities</span></figcaption>
-          </button>
-          <button type="button" class="gallery-card gallery-item" data-lightbox data-category="events" data-title="School Event" data-desc="Authentic school event photograph to be added with school approval." data-image="" data-alt="Placeholder for school event photograph">
-            <div class="img-placeholder" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>Event photo</span></div>
-            <figcaption><span class="g-title">School Event</span><span class="g-cat">Events</span></figcaption>
-          </button>
-          <button type="button" class="gallery-card gallery-item" data-lightbox data-category="campus" data-title="School Grounds" data-desc="Authentic photograph of school grounds to be added with school approval." data-image="" data-alt="Placeholder for school grounds photograph">
-            <div class="img-placeholder" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>Campus photo</span></div>
-            <figcaption><span class="g-title">School Grounds</span><span class="g-cat">Campus</span></figcaption>
-          </button>
-          <button type="button" class="gallery-card gallery-item" data-lightbox data-category="classrooms" data-title="Learning Environment" data-desc="Authentic classroom environment photograph to be added with school approval." data-image="" data-alt="Placeholder for learning environment photograph">
-            <div class="img-placeholder" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>Classroom photo</span></div>
-            <figcaption><span class="g-title">Learning Environment</span><span class="g-cat">Classrooms</span></figcaption>
-          </button>
+          {% endfor %}
+          {% endfor %}
         </div>
 
         <p class="small muted mt-24">Note: Obtain appropriate permission before publishing photographs that include identifiable students or staff.</p>

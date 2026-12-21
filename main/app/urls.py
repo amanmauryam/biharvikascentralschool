@@ -8,5 +8,6 @@ urlpatterns = [
     path('contact/',views.contact,name='contact'),
     path('facilities/',views.facilities,name='facilities'),
     path('gallery/',views.gallery,name='gallery'),
-    path('notices/',views.notices,name='notices')
+    path('notices/',views.notices,name='notices'),
+    path('admissions/',views.admissions,name='admissions')
 ]

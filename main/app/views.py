@@ -1,4 +1,6 @@
 from django.shortcuts import render
+from django.db.models import Prefetch
+from app.models import GalleryCategory, GalleryImage
 
 # Create your views here.
  
@@ -19,7 +21,22 @@ def facilities(request):
     return render(request, 'pages/facilities.html') 
 
 def gallery(request):
-    return render(request, 'pages/gallery.html') 
+    categories = (
+    GalleryCategory.objects
+    .filter(gallery__is_active=True)
+    .distinct()
+    .prefetch_related(
+        Prefetch(
+            "gallery",
+            queryset=GalleryImage.objects.filter(is_active=True),
+        )
+    )
+)
+    return render(request, 'pages/gallery.html', {'categories': categories}) 
 
 def notices(request):
     return render(request, 'pages/notices.html') 
+
+
+def admissions(request):
+    return render(request,'pages/admissions.html')
