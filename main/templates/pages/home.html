@@ -14,9 +14,7 @@
         </div>
         <div class="hero-visual">
           <div class="img-placeholder" role="img" aria-label="Placeholder for an authentic photograph of Bihar Vikas Central School campus or students learning">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-            <span>Authentic school photo to be added</span>
-            <small>Campus or classroom learning (placeholder)</small>
+            <img src="{% static "images/campus/school_building.webp" %}" alt="" srcset="">
           </div>
           <div class="hero-note">
             <strong>A caring school community</strong>
@@ -64,9 +62,7 @@
       <div class="container split">
         <div class="split-media">
           <div class="img-placeholder about-photo" role="img" aria-label="Placeholder for principal or school welcome photograph">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-            <span>Principal / school photograph to be added</span>
-            <small>With school approval</small>
+            <img src="{% static "images/staff/principal.webp" %}" alt="" srcset="">
           </div>
         </div>
         <div class="split-content">
@@ -75,10 +71,10 @@
           <p>At Bihar Vikas Central School, we believe every child deserves a calm, encouraging place to learn. Our aim is to help students build strong foundations, develop good habits, and grow into responsible individuals.</p>
           <p>We value clear teaching, regular guidance, and a partnership with parents. Together, we work to support each student's academic progress and personal development.</p>
           <div class="principal-card">
-            <div class="principal-avatar" aria-hidden="true">BV</div>
+            <div class="principal-avatar" aria-hidden="true">RPS</div>
             <div>
-              <p class="name">Ramesh Kumar</p>
-              <p class="role">Principal, Bihar Vikas Central School </p>
+              <p class="name">Ramesh Prasad Shrivastava</p>
+              <p class="role">Director Cum Principal, Bihar Vikas Central School </p>
             </div>
           </div>
           <p class="mt-24"><a class="text-link" href="{% url 'about' %}">Read more about our school <span aria-hidden="true">&rarr;</span></a></p>
@@ -119,7 +115,6 @@
             <a class="text-link" href="{% url 'academics' %}">Learn more <span aria-hidden="true">&rarr;</span></a>
           </article>
         </div>
-        <p class="small muted mt-24">Details about classes and curriculum will be shared after school confirmation.</p>
       </div>
     </section>
 
@@ -135,28 +130,28 @@
             <div class="f-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
             <div>
               <h3>Classrooms</h3>
-              <p>Spaces designed for focused learning and everyday classroom activities. <span class="badge-note">(confirm availability)</span></p>
+              <p>Spaces designed for focused learning and everyday classroom activities. </p>
             </div>
           </div>
           <div class="feature-item">
             <div class="f-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
             <div>
               <h3>Library</h3>
-              <p>Reading resources that encourage curiosity and good reading habits. <span class="badge-note">(confirm availability)</span></p>
+              <p>Reading resources that encourage curiosity and good reading habits. </p>
             </div>
           </div>
           <div class="feature-item">
             <div class="f-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
             <div>
               <h3>Computer Learning</h3>
-              <p>Opportunities for students to build basic digital skills. <span class="badge-note">(confirm availability)</span></p>
+              <p>Opportunities for students to build basic digital skills. </p>
             </div>
           </div>
           <div class="feature-item">
             <div class="f-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></div>
             <div>
               <h3>Sports &amp; Activities</h3>
-              <p>Space and activities that support physical fitness and teamwork. <span class="badge-note">(confirm availability)</span></p>
+              <p>Space and activities that support physical fitness and teamwork. </p>
             </div>
           </div>
         </div>
@@ -173,35 +168,20 @@
           <h2>Moments from School Life</h2>
           <p>A glimpse of campus life and learning. Replace these placeholders with authentic school photographs before launch.</p>
         </div>
-        <div class="gallery-grid cols-4 gallery-preview">
+        <div class="gallery-grid gallery-preview">
+          {% for featured_image in featured_images %}
           <figure class="gallery-card">
             <div class="img-placeholder" role="img" aria-label="Placeholder for campus photo">
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-              <span>Campus photo</span>
+              <img
+            src="{{ featured_image.image.url }}"
+             alt="{{ gallery_image.title|default:'Bihar Vikas Central School campus' }}"
+            loading="lazy"
+          />
+             
             </div>
-            <figcaption><span class="g-title">Campus</span><span class="g-cat">Photo placeholder</span></figcaption>
+            <figcaption><span class="g-title">{{ featured_image.title|default:'Bihar Vikas Central School campus' }}</span><span class="g-cat">{{ featured_image.caption|default:'Campus Photo' }}</span></figcaption>
           </figure>
-          <figure class="gallery-card">
-            <div class="img-placeholder" role="img" aria-label="Placeholder for classroom photo">
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-              <span>Classroom photo</span>
-            </div>
-            <figcaption><span class="g-title">Classroom</span><span class="g-cat">Photo placeholder</span></figcaption>
-          </figure>
-          <figure class="gallery-card">
-            <div class="img-placeholder" role="img" aria-label="Placeholder for student activity photo">
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-              <span>Activity photo</span>
-            </div>
-            <figcaption><span class="g-title">Activities</span><span class="g-cat">Photo placeholder</span></figcaption>
-          </figure>
-          <figure class="gallery-card">
-            <div class="img-placeholder" role="img" aria-label="Placeholder for school event photo">
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-              <span>Event photo</span>
-            </div>
-            <figcaption><span class="g-title">Events</span><span class="g-cat">Photo placeholder</span></figcaption>
-          </figure>
+          {% endfor %}
         </div>
         <div class="center-cta">
           <a class="btn btn-outline" href="{% url 'gallery' %}">View Gallery</a>

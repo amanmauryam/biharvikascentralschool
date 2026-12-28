@@ -11,20 +11,58 @@
 
     <section class="section">
       <div class="container">
-        <div class="filter-bar" data-filter-group="notices" aria-label="Notice filters">
+        {% comment %} <div class="filter-bar" data-filter-group="notices" aria-label="Notice filters">
           <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
           <button type="button" class="filter-btn" data-filter="general" aria-pressed="false">General</button>
           <button type="button" class="filter-btn" data-filter="admission" aria-pressed="false">Admission</button>
           <button type="button" class="filter-btn" data-filter="event" aria-pressed="false">Event</button>
           <button type="button" class="filter-btn" data-filter="academic" aria-pressed="false">Academic</button>
-        </div>
+        </div> {% endcomment %}
 
-        <div id="notice-list" class="notice-list" aria-live="polite">
-          <!-- Notices loaded from assets/js/data.js -->
-        </div>
+        <div class="notice-list">
+          <article class="notice-card" data-category="admission">
+            <div class="notice-date" aria-label="Date: 15 Mar 2026">
+              <span class="day">15</span><span class="mon">Mar</span><span class="yr">2026</span>
+            </div>
+            <div class="notice-body">
+              <div class="notice-meta"><span class="badge admission">Admission</span></div>
+              <h3>Admission Open for Academic Session 2026-27</h3>
+              <p class="notice-short">Admissions are now open for Nursery to Class X for the 2026-27 session. Parents may collect the admission form from the school office during working hours.</p>
+            </div>
+          </article>
 
-        <div class="info-note mt-32">
-          <strong>For school staff:</strong> To add or update notices, edit the <code>notices</code> array in <code>assets/js/data.js</code>. Keep entries factual and approved by the school.
+          <article class="notice-card" data-category="general">
+            <div class="notice-date" aria-label="Date: 10 Mar 2026">
+              <span class="day">10</span><span class="mon">Mar</span><span class="yr">2026</span>
+            </div>
+            <div class="notice-body">
+              <div class="notice-meta"><span class="badge">General</span></div>
+              <h3>School Office Timing Update</h3>
+              <p class="notice-short">The school office will remain open from 9:00 AM to 2:00 PM on all working days. Parents are requested to visit during office hours for any enquiries.</p>
+            </div>
+          </article>
+
+          <article class="notice-card" data-category="event">
+            <div class="notice-date" aria-label="Date: 05 Mar 2026">
+              <span class="day">05</span><span class="mon">Mar</span><span class="yr">2026</span>
+            </div>
+            <div class="notice-body">
+              <div class="notice-meta"><span class="badge event">Event</span></div>
+              <h3>Annual Function Preparation Meeting</h3>
+              <p class="notice-short">A meeting will be held for students participating in the annual function. Participants are requested to report to their class teachers for details and rehearsal schedule.</p>
+            </div>
+          </article>
+
+          <article class="notice-card" data-category="academic">
+            <div class="notice-date" aria-label="Date: 28 Feb 2026">
+              <span class="day">28</span><span class="mon">Feb</span><span class="yr">2026</span>
+            </div>
+            <div class="notice-body">
+              <div class="notice-meta"><span class="badge">Academic</span></div>
+              <h3>Unit Test Schedule for Classes VI to X</h3>
+              <p class="notice-short">The unit test schedule for Classes VI to X will be shared in class by the respective subject teachers. Students are advised to prepare as per the syllabus covered.</p>
+            </div>
+          </article>
         </div>
       </div>
     </section>

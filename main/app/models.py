@@ -33,6 +33,7 @@ class GalleryImage(models.Model):
     title = models.CharField(max_length=255, blank=True, null=True)
     caption = models.CharField(max_length=255, blank=True, null=True)
     is_active = models.BooleanField(default=True)
+    is_featured = models.BooleanField(blank=True, null=True)
 
     def save(self, *args, **kwargs):
         # Sirf tab convert karo jab naya upload ho ya image field badla ho

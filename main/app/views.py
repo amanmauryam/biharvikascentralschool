@@ -5,7 +5,10 @@ from app.models import GalleryCategory, GalleryImage
 # Create your views here.
  
 def home(request):
-    return render(request, 'pages/home.html') 
+    featured_images = GalleryImage.objects.filter(
+            is_featured = True
+        )[:4]
+    return render(request, 'pages/home.html', {'featured_images': featured_images}) 
 
 def about(request):
     return render(request, 'pages/about.html')    

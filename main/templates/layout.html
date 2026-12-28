@@ -18,11 +18,11 @@
   <div class="topbar">
     <div class="container">
       <div class="topbar-left">
-        <span class="topbar-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 12.81 19.79 19.79 0 0 1 1.12 4.16 2 2 0 0 1 3.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>Phone: <a href="contact.html">To be confirmed</a></span></span>
-        <span class="topbar-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><path d="M4 4h16v16H4z" fill="none" stroke="none"/><path d="M22 6l-10 7L2 6"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg><span>Email: <a href="contact.html">To be confirmed</a></span></span>
+        <span class="topbar-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 12.81 19.79 19.79 0 0 1 1.12 4.16 2 2 0 0 1 3.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>Phone: <a href="{% url "contact" %}">+91 70331 28273</a></span></span>
+        <span class="topbar-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><path d="M4 4h16v16H4z" fill="none" stroke="none"/><path d="M22 6l-10 7L2 6"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg><span>Email: <a href="{% url "contact" %}">info@biharvikascentralschool.com</a></span></span>
       </div>
       <div class="topbar-right">
-        <span class="topbar-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>Office hours: To be confirmed</span></span>
+        <span class="topbar-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>Office hours: 9:00 AM - 5:00 PM</span></span>
       </div>
     </div>
   </div>
@@ -30,7 +30,7 @@
   <header class="site-header">
     <div class="container nav-wrap">
       <a class="brand" href="{% url 'home' %}" aria-label="Bihar Vikas Central School home">
-         <img src="{% static "logo.png" %}" alt="Bihar Vikas Central School" srcset="" style="width: 80px; height: auto;">
+         <img src="{% static "logo.webp" %}" alt="Bihar Vikas Central School" srcset="" style="width: 80px; height: auto;">
         <span class="brand-text">
           <span class="brand-name">Bihar Vikas Central School</span>
           <span class="brand-tag">Learning Today. Leading Tomorrow.</span>
