@@ -58,6 +58,7 @@
 
   setupFilters('[data-filter-group="gallery"]', '.gallery-item[data-category]', 'data-category');
   setupFilters('[data-filter-group="notices"]', '.notice-card[data-category]', 'data-category');
+  setupFilters('[data-filter-group="blog"]', '.blog-item[data-category]', 'data-category');
 
   // Lightbox
   var lightbox = document.getElementById('lightbox');

@@ -174,7 +174,7 @@
             <div class="img-placeholder" role="img" aria-label="Placeholder for campus photo">
               <img
             src="{{ featured_image.image.url }}"
-             alt="{{ gallery_image.title|default:'Bihar Vikas Central School campus' }}"
+             alt="{{ featured_image.title|default:'Bihar Vikas Central School campus' }}"
             loading="lazy"
           />
              
@@ -193,13 +193,55 @@
         <div class="section-head">
           <p class="eyebrow">Notices</p>
           <h2>Latest Notices</h2>
-          <p>Important updates and announcements from the school. Notices are managed from a simple file for easy updates.</p>
+          <p>Important updates and announcements from the school.</p>
         </div>
-        <div id="notice-preview" class="notice-list" aria-live="polite">
-          <!-- Notices loaded from assets/js/data.js -->
+        <div  class="notice-list" aria-live="polite">
+          {% for notice in featured_notices %}
+            <article class="notice-card" data-category="admission">
+            <div class="notice-date" aria-label="Date: 15 Mar 2026">
+              <span class="day">{{ notice.created_at|date:"d" }}</span><span class="mon">{{ notice.created_at|date:"M" }}</span><span class="yr">{{ notice.created_at|date:"Y" }}</span>
+            </div>
+            <div class="notice-body">
+              <div class="notice-meta"><span class="badge admission">Admission</span></div>
+              <h3>{{ notice.title }}</h3>
+              <p class="notice-short">{{ notice.content }}</p>
+            </div>
+          </article>
+          {% endfor %}
         </div>
         <div class="center-cta">
           <a class="btn btn-outline" href="{% url 'notices' %}">View All Notices</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="blog-preview">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">From Our Article</p>
+          <h2>Featured Articles</h2>
+          <p>Helpful articles and practical tips on learning, parenting, and school life from Bihar Vikas Central School.</p>
+        </div>
+        <div class="grid-3">
+          {% for blog in featured_blogs %}
+          <article class="card blog-card">
+            <a class="blog-card-media" href="{% url 'blog_detail' blog.slug %}" aria-label="Read: {{ blog.title}}">
+              <div class="img-placeholder" aria-hidden="true">
+                <img src="{{ blog.image.url }}" alt="{{ blog.title }}">
+              </div>
+            </a>
+            <div class="blog-card-body">
+              <div class="blog-meta"><span class="badge">{{ blog.category }}</span><span>4 min read</span></div>
+              <h3><a href="{% url 'blog_detail' blog.slug %}">{{ blog.title }}</a></h3>
+              <p class="blog-card-excerpt">{{ blog.excerpt }}</p>
+              <a class="text-link" href="{% url 'blog_detail' blog.slug %}">Read More <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+          {% endfor %}
+         
+        </div>
+        <div class="center-cta">
+          <a class="btn btn-outline" href="{% url 'blog' %}">View All Blogs</a>
         </div>
       </div>
     </section>

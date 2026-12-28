@@ -9,5 +9,7 @@ urlpatterns = [
     path('facilities/',views.facilities,name='facilities'),
     path('gallery/',views.gallery,name='gallery'),
     path('notices/',views.notices,name='notices'),
-    path('admissions/',views.admissions,name='admissions')
+    path('admissions/',views.admissions,name='admissions'),
+    path('blog/', views.blog, name='blog'),
+    path('blog-detail/<slug:slug>/', views.blog_detail, name='blog_detail')
 ]
