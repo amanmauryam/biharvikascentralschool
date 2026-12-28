@@ -21,7 +21,7 @@
         <div class="grid-3">
           {% for category in categories %}
           {% for blog in category.blogs.all %}
-          <article class="card blog-card blog-item" data-category="learning">
+          <article class="card blog-card blog-item" data-category="{{ category.slug|lower}}">
             <a class="blog-card-media" href="{% url 'blog_detail' blog.slug %}" aria-label="Read: {{ blog.title}}">
               <div class="img-placeholder" aria-hidden="true">
                 <img src="{{ blog.image.url }}" alt="{{ blog.title }}">
