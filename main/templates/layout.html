@@ -41,15 +41,42 @@
         <span></span><span></span><span></span>
       </button>
       <nav class="main-nav" id="main-nav" aria-label="Primary">
-        <a href="{% url "home" %}" class="active" aria-current="page">Home</a>
-        <a href="{% url "about" %}">About</a>
-        <a href="{% url "academics" %}">Academics</a>
-        <a href="{% url "facilities" %}">Facilities</a>
-        <a href="{% url "admissions" %}">Admissions</a>
-        <a href="{% url "gallery" %}">Gallery</a>
-        <a href="{% url "notices" %}">Notices</a>
-        <a href="{% url "blog" %}">Blog</a>
-        <a href="{% url "contact" %}">Contact</a>
+        <a href="{% url "home" %}" 
+        class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}"  
+          {% if request.resolver_match.url_name == 'home' %}aria-current="page"{% endif %}>
+        Home</a>
+        <a href="{% url "about" %}" 
+          class="{% if request.resolver_match.url_name == 'about' %}active{% endif %}"
+          {% if request.resolver_match.url_name == 'about' %}aria-current="page"{% endif %}>
+        About</a>
+        <a href="{% url "academics" %}" 
+          class="{% if request.resolver_match.url_name == 'academics' %}active{% endif %}"
+          {% if request.resolver_match.url_name == 'academics' %}aria-current="page"{% endif %}>
+        Academics</a>
+        <a href="{% url "facilities" %}" 
+          class="{% if request.resolver_match.url_name == 'facilities' %}active{% endif %}"
+          {% if request.resolver_match.url_name == 'facilities' %}aria-current="page"{% endif %}>
+        Facilities</a>
+        <a href="{% url "admissions" %}" 
+          class="{% if request.resolver_match.url_name == 'admissions' %}active{% endif %}"
+          {% if request.resolver_match.url_name == 'admissions' %}aria-current="page"{% endif %}>
+        Admissions</a>
+        <a href="{% url "gallery" %}" 
+          class="{% if request.resolver_match.url_name == 'gallery' %}active{% endif %}"
+          {% if request.resolver_match.url_name == 'gallery' %}aria-current="page"{% endif %}>
+        Gallery</a>
+        <a href="{% url "notices" %}" 
+          class="{% if request.resolver_match.url_name == 'notices' %}active{% endif %}"
+          {% if request.resolver_match.url_name == 'notices' %}aria-current="page"{% endif %}>
+        Notices</a>
+        <a href="{% url "blog" %}" 
+          class="{% if request.resolver_match.url_name == 'blog' %}active{% endif %}"
+          {% if request.resolver_match.url_name == 'blog' %}aria-current="page"{% endif %}>
+        Blog</a>
+        <a href="{% url "contact" %}" 
+          class="{% if request.resolver_match.url_name == 'contact' %}active{% endif %}"
+          {% if request.resolver_match.url_name == 'contact' %}aria-current="page"{% endif %}>
+        Contact </a>
         <a href="{% url "admissions" %}" class=" btn btn-outline">Enquire Now</a>
       </nav>
     </div>
@@ -66,34 +93,58 @@
           <div class="footer-brand">
             <span class="brand-name">Bihar Vikas Central School</span>
           </div>
-          <p>A school committed to learning, values, and steady growth for every student. This website shares general school information and should be updated with verified details before public launch.</p>
+          <p>A school committed to learning, values, and steady growth for every student.</p>
         </div>
         <div class="footer-col">
           <h4>Quick Links</h4>
           <ul class="footer-links">
-            <li><a href="{% url 'about' %}">About</a></li>
-            <li><a href="{% url 'academics' %}">Academics</a></li>
-            <li><a href="{% url 'admissions' %}">Admissions</a></li>
-            <li><a href="{% url 'facilities' %}">Facilities</a></li>
-            <li><a href="{% url 'gallery' %}">Gallery</a></li>
-            <li><a href="{% url 'notices' %}">Notices</a></li>
-            <li><a href="{% url 'blog' %}">Blog</a></li>
-            <li><a href="{% url 'contact' %}">Contact</a></li>
+            <li><a href="{% url 'about' %}" 
+              class="{% if request.resolver_match.url_name == 'about' %}active{% endif %}"
+              {% if request.resolver_match.url_name == 'about' %}aria-current="page"{% endif %}
+            >About</a></li>
+            <li><a href="{% url 'academics' %}" 
+              class="{% if request.resolver_match.url_name == 'academics' %}active{% endif %}"
+              {% if request.resolver_match.url_name == 'academics' %}aria-current="page"{% endif %}
+            >Academics</a></li>
+            <li><a href="{% url 'admissions' %}" 
+              class="{% if request.resolver_match.url_name == 'admissions' %}active{% endif %}"
+              {% if request.resolver_match.url_name == 'admissions' %}aria-current="page"{% endif %}
+            >Admissions</a></li>
+            <li><a href="{% url 'facilities' %}" 
+              class="{% if request.resolver_match.url_name == 'facilities' %}active{% endif %}"
+              {% if request.resolver_match.url_name == 'facilities' %}aria-current="page"{% endif %}
+            >Facilities</a></li>
+            <li><a href="{% url 'gallery' %}" 
+              class="{% if request.resolver_match.url_name == 'gallery' %}active{% endif %}"
+              {% if request.resolver_match.url_name == 'gallery' %}aria-current="page"{% endif %}
+            >Gallery</a></li>
+            <li><a href="{% url 'notices' %}" 
+              class="{% if request.resolver_match.url_name == 'notices' %}active{% endif %}"
+              {% if request.resolver_match.url_name == 'notices' %}aria-current="page"{% endif %}
+            >Notices</a></li>
+            <li><a href="{% url 'blog' %}" 
+              class="{% if request.resolver_match.url_name == 'blog' %}active{% endif %}"
+              {% if request.resolver_match.url_name == 'blog' %}aria-current="page"{% endif %}
+            >Blog</a></li>
+            <li><a href="{% url 'contact' %}" 
+              class="{% if request.resolver_match.url_name == 'contact' %}active{% endif %}"
+              {% if request.resolver_match.url_name == 'contact' %}aria-current="page"{% endif %}
+            >Contact</a></li>
           </ul>
         </div>
         <div class="footer-col">
           <h4>Contact</h4>
           <ul class="footer-contact">
-            <li><span class="label">Address</span>To be confirmed by the school</li>
-            <li><span class="label">Phone</span><a href="{% url 'contact' %}">To be confirmed</a></li>
+            <li><span class="label">Address</span>Sankhe Bazar, Gopalganj 841438</li>
+            <li><span class="label">Phone</span><a href="{% url 'contact' %}">+91 70331 28273</a></li>
             <li><span class="label">Email</span><a href="{% url 'contact' %}">To be confirmed</a></li>
           </ul>
         </div>
         <div class="footer-col">
           <h4>Office Hours</h4>
           <ul class="footer-contact">
-            <li><span class="label">School Office</span>To be confirmed by the school</li>
-            <li><span class="label">Note</span>Please contact the school directly for the latest admission and office timings.</li>
+            <li><span class="label">School Office</span>Sankhe Bazar, Gopalganj - 841438</li>
+            <li><span class="label">Note</span>You can contact the school directly for the latest admission and office timings.</li>
           </ul>
         </div>
       </div>

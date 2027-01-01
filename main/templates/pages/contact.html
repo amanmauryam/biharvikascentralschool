@@ -45,37 +45,57 @@
           </div>
 
           <div>
-            <form class="form-wrap" data-demo-form novalidate>
-              <h2 style="font-size:1.4rem;margin-bottom:6px;">Send a Message</h2>
-              <p class="small muted mb-24">For a quick response, please contact the school directly by phone once the official number is available.</p>
-              <div class="form-grid">
-                <div class="form-group">
-                  <label for="cName">Your Name <span class="req">*</span></label>
-                  <input type="text" id="cName" name="name" required autocomplete="name" placeholder="Your full name">
-                  <span class="field-error" aria-live="polite"></span>
-                </div>
-                <div class="form-group">
-                  <label for="cPhone">Phone Number <span class="req">*</span></label>
-                  <input type="tel" id="cPhone" name="phone" required autocomplete="tel" placeholder="Your phone number">
-                  <span class="field-error" aria-live="polite"></span>
-                </div>
-                <div class="form-group full">
-                  <label for="cEmail">Email Address</label>
-                  <input type="email" id="cEmail" name="email" autocomplete="email" placeholder="Your email (optional)">
-                  <span class="field-error" aria-live="polite"></span>
-                </div>
-                <div class="form-group full">
-                  <label for="cMessage">Message <span class="req">*</span></label>
-                  <textarea id="cMessage" name="message" required placeholder="How can we help?"></textarea>
-                  <span class="field-error" aria-live="polite"></span>
-                </div>
+             <form class="form-wrap" data-demo-form method="POST" novalidate>
+            {% csrf_token %}
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="parentName">Parent / Guardian Name <span class="req">*</span></label>
+                <input type="text" id="parentName" name="parentName" required autocomplete="name" placeholder="Your full name">
+                <span class="field-error" aria-live="polite"></span>
               </div>
-              <p class="form-note"><strong>Note:</strong> This demo form does not send your message. Please contact the school directly using the verified phone number or email shown on this page.</p>
-              <div class="form-feedback" aria-live="polite"></div>
-              <div class="mt-24">
-                <button type="submit" class="btn btn-primary">Send Message</button>
+              <div class="form-group">
+                <label for="phone">Phone Number <span class="req">*</span></label>
+                <input type="tel" id="phone" name="phone" required autocomplete="tel" placeholder="Your phone number">
+                <span class="field-error" aria-live="polite"></span>
               </div>
-            </form>
+              <div class="form-group">
+                <label for="studentName">Student Name <span class="req">*</span></label>
+                <input type="text" id="studentName" name="studentName" required placeholder="Student's full name">
+                <span class="field-error" aria-live="polite"></span>
+              </div>
+              <div class="form-group">
+                <label for="classApplying">Class Applying For <span class="req">*</span></label>
+                <select id="classApplying" name="classApplying" required>
+                  <option value="">Select a class (confirm availability)</option>
+                  <option value="Nursery">Nursery</option>
+                  <option value="LKG">LKG </option>
+                  <option value="UKG">UKG </option>
+                  <option value="Class 1">Class 1 </option>
+                  <option value="Class 2">Class 2 </option>
+                  <option value="Class 3">Class 3 </option>
+                  <option value="Class 4">Class 4 </option>
+                  <option value="Class 5">Class 5 </option>
+                  <option value="Class 6">Class 6 </option>
+                  <option value="Class 7">Class 7 </option>
+                  <option value="Class 8">Class 8 </option>
+                  <option value="Class 9">Class 9 </option>
+                  <option value="Class 10">Class 10 </option>
+                  <option value="Other">Other / Not listed</option>
+                </select>
+                <span class="field-error" aria-live="polite"></span>
+              </div>
+              <div class="form-group full">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" placeholder="Any question you would like to ask the school (optional)"></textarea>
+                <span class="field-error" aria-live="polite"></span>
+              </div>
+            </div>
+            {% comment %} <p class="form-note"><strong>Note:</strong> This demo form does not send your enquiry. Please contact the school directly using the phone number or email shown on the Contact page.</p> {% endcomment %}
+            <div class="form-feedback" aria-live="polite"> hello</div>
+            <div class="mt-24">
+              <button type="submit" class="btn btn-primary">Submit Enquiry</button>
+            </div>
+          </form>
           </div>
         </div>
       </div>

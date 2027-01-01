@@ -38,7 +38,8 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'app',
-    'django_ckeditor_5'
+    'django_ckeditor_5',
+    "django.contrib.sitemaps",
 ]
 
 MIDDLEWARE = [

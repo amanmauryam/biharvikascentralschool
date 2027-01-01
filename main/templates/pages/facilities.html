@@ -3,36 +3,32 @@
 {% block content %}
     <section class="page-banner">
       <div class="container">
-        <p class="breadcrumb"><a href="index.html">Home</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Facilities</span></p>
+        <p class="breadcrumb"><a href="{% url "home" %}">Home</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Facilities</span></p>
         <h1>Facilities</h1>
-        <p class="lead">A supportive environment for learning and growth. The items below are common school facilities and should be published only after confirmation by the school.</p>
+        <p class="lead">A supportive environment for learning and growth. </p>
       </div>
     </section>
 
     <section class="section">
       <div class="container">
-        <div class="info-note mb-24">
-          <strong>Before publishing:</strong> Replace placeholder images and confirm that each facility listed here is actually available at Bihar Vikas Central School. Remove any item that does not apply.
-        </div>
+        
         <div class="gallery-grid">
           <article class="gallery-card" style="cursor:default;">
             <div class="img-placeholder" role="img" aria-label="Placeholder for classrooms photo">
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-              <span>Classroom photo to be added</span>
+              <img src="{% static "images/campus/biharvikascentralschool_classroom.webp" %}"  alt="Classroom Learning" decoding="async" loading="lazy" >
             </div>
             <figcaption>
               <span class="g-title">Classrooms</span>
-              <p class="small muted mt-8 mb-0">Comfortable classroom spaces that support daily learning and student engagement. <span class="badge-note">(Confirm availability)</span></p>
+              <p class="small muted mt-8 mb-0">Comfortable classroom spaces that support daily learning and student engagement. <span class="badge-note"></span></p>
             </figcaption>
           </article>
           <article class="gallery-card" style="cursor:default;">
             <div class="img-placeholder" role="img" aria-label="Placeholder for library photo">
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-              <span>Library photo to be added</span>
+               <img src="{% static "images/facilities/library.webp" %}"  alt="Library" decoding="async" loading="lazy" >
             </div>
             <figcaption>
               <span class="g-title">Library</span>
-              <p class="small muted mt-8 mb-0">A reading space that encourages curiosity and supports learning habits. <span class="badge-note">(Confirm availability)</span></p>
+              <p class="small muted mt-8 mb-0">A reading space that encourages curiosity and supports learning habits. <span class="badge-note"></span></p>
             </figcaption>
           </article>
           <article class="gallery-card" style="cursor:default;">
@@ -42,39 +38,20 @@
             </div>
             <figcaption>
               <span class="g-title">Computer Learning</span>
-              <p class="small muted mt-8 mb-0">Basic computer learning opportunities to help students build digital familiarity. <span class="badge-note">(Confirm availability)</span></p>
+              <p class="small muted mt-8 mb-0">Basic computer learning opportunities to help students build digital familiarity. <span class="badge-note"></span></p>
             </figcaption>
           </article>
-          <article class="gallery-card" style="cursor:default;">
-            <div class="img-placeholder" role="img" aria-label="Placeholder for science lab photo">
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-              <span>Science lab photo to be added</span>
-            </div>
-            <figcaption>
-              <span class="g-title">Science Lab</span>
-              <p class="small muted mt-8 mb-0">Practical learning space for observation and experiments, where available. <span class="badge-note">(Confirm availability)</span></p>
-            </figcaption>
-          </article>
+        
           <article class="gallery-card" style="cursor:default;">
             <div class="img-placeholder" role="img" aria-label="Placeholder for sports or play area photo">
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-              <span>Sports/activity area photo to be added</span>
+              <img src="{% static "images/facilities/playing_students.webp" %}"  alt="Sports & Activities" decoding="async" loading="lazy" >
             </div>
             <figcaption>
               <span class="g-title">Sports &amp; Activities</span>
-              <p class="small muted mt-8 mb-0">Space for physical activity, games, and team-building. <span class="badge-note">(Confirm availability)</span></p>
+              <p class="small muted mt-8 mb-0">Space for physical activity, games, and team-building. <span class="badge-note"></span></p>
             </figcaption>
           </article>
-          <article class="gallery-card" style="cursor:default;">
-            <div class="img-placeholder" role="img" aria-label="Placeholder for safe campus photo">
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-              <span>Campus/safety photo to be added</span>
-            </div>
-            <figcaption>
-              <span class="g-title">Safe &amp; Caring Environment</span>
-              <p class="small muted mt-8 mb-0">A school environment that values student safety, cleanliness, and care. <span class="badge-note">(Confirm details)</span></p>
-            </figcaption>
-          </article>
+         
         </div>
       </div>
     </section>
@@ -86,8 +63,8 @@
           <p>Contact the school office to confirm facilities and plan a visit.</p>
         </div>
         <div class="cta-actions">
-          <a href="contact.html" class="btn btn-light">Contact Us</a>
-          <a href="admissions.html" class="btn btn-outline-light">Admissions</a>
+          <a href="{% url "contact" %}" class="btn btn-light">Contact Us</a>
+          <a href="{% url "admissions" %}" class="btn btn-outline-light">Admissions</a>
         </div>
       </div>
     </section>

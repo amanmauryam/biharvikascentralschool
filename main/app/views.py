@@ -1,6 +1,7 @@
-from django.shortcuts import render
+from django.core.checks import messages
+from django.shortcuts import get_object_or_404, redirect, render
 from django.db.models import Prefetch
-from app.models import GalleryCategory, GalleryImage,Notice,Blog,Blogcategory
+from app.models import GalleryCategory, GalleryImage, Lead,Notice,Blog,Blogcategory
 
 # Create your views here.
  
@@ -24,6 +25,21 @@ def academics(request):
     return render(request, 'pages/academics.html') 
 
 def contact(request):
+    if request.method == 'POST':
+            parent_name = request.POST.get('parentName')
+            phone_number = request.POST.get('phone')
+            student_name = request.POST.get('studentName')
+            class_applying = request.POST.get('classApplying')
+            message = request.POST.get('message')
+            Lead.objects.create(
+                parent_name=parent_name,
+                phone=phone_number,
+                student_name=student_name,
+                student_applied_for=class_applying,
+                message=message
+            )
+            return redirect('contact')
+
     return render(request, 'pages/contact.html') 
 
 def facilities(request):
@@ -44,11 +60,30 @@ def gallery(request):
     return render(request, 'pages/gallery.html', {'categories': categories}) 
 
 def notices(request):
-    return render(request, 'pages/notices.html') 
+    notices = Notice.objects.all().order_by('-created_at')
+    return render(request, 'pages/notices.html', {'notices': notices}) 
 
 
 def admissions(request):
+    if request.method == 'POST':
+        parent_name = request.POST.get('parentName')
+        phone_number = request.POST.get('phone')
+        student_name = request.POST.get('studentName')
+        class_applying = request.POST.get('classApplying')
+        message = request.POST.get('message')
+        Lead.objects.create(
+            parent_name=parent_name,
+            phone=phone_number,
+            student_name=student_name,
+            student_applied_for=class_applying,
+            message=message
+        )
+        return redirect('admissions')
     return render(request,'pages/admissions.html')
+
+def robots_txt(request):
+    return render(request, "robots.txt", content_type="text/plain")
+
 
 
 def blog(request):
@@ -63,11 +98,10 @@ def blog(request):
             )
         )
     )
-    for category in categories:
-        print(category.name)
+    
     return render(request, 'pages/blog.html',{'categories': categories})
 
 
 def blog_detail(request, slug):
-    print(slug)
-    return render(request, 'pages/blog_detail.html')
+    blog = get_object_or_404(Blog, slug=slug)
+    return render(request, 'pages/blog_detail.html', {'blog': blog})

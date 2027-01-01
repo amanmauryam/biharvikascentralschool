@@ -38,7 +38,8 @@ class GalleryImage(models.Model):
     caption = models.CharField(max_length=255, blank=True, null=True)
     is_active = models.BooleanField(default=True)
     is_featured = models.BooleanField(blank=True, null=True)
-
+    def __str__(self):
+            return self.title
     def save(self, *args, **kwargs):
         # Sirf tab convert karo jab naya upload ho ya image field badla ho
         should_process = False
@@ -140,7 +141,7 @@ class Blog(models.Model):
      return reverse(
         "blog_detail",
         kwargs={
-            "blog_slug": self.slug,
+            "slug": self.slug,
         },
     )
     def save(self, *args, **kwargs):
@@ -185,4 +186,13 @@ class Blog(models.Model):
         return self.title
     
 
-    
+class Lead(models.Model):
+    parent_name = models.CharField(max_length=255)
+    phone = models.CharField(max_length=13)
+    student_name = models.CharField(max_length=255)
+    student_applied_for = models.CharField(max_length=255)
+    message = models.TextField(blank=True,null=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    def __str__(self):
+            return self.parent_name
+

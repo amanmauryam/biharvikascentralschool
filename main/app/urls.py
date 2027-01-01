@@ -11,5 +11,6 @@ urlpatterns = [
     path('notices/',views.notices,name='notices'),
     path('admissions/',views.admissions,name='admissions'),
     path('blog/', views.blog, name='blog'),
+    path("robots.txt", views.robots_txt, name="robots_txt"),
     path('blog-detail/<slug:slug>/', views.blog_detail, name='blog_detail')
 ]

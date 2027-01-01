@@ -25,9 +25,7 @@
         </div>
         <div class="split-media">
           <div class="img-placeholder" role="img" aria-label="Placeholder for a classroom learning photograph">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-            <span>Classroom learning photograph to be added</span>
-            <small>Replace with an authentic school photo</small>
+             <img src="{% static "images/campus/biharvikascentralschool_classroom.webp" %}"  alt="Classroom Learning" decoding="async" loading="lazy" >
           </div>
         </div>
       </div>
@@ -46,14 +44,14 @@
               <tr><th scope="col">Level</th><th scope="col">Classes</th><th scope="col">Status</th></tr>
             </thead>
             <tbody>
-              <tr><td>Pre-Primary / Foundational</td><td>To be confirmed</td><td><span class="badge-note">Confirm with school</span></td></tr>
-              <tr><td>Primary</td><td>To be confirmed</td><td><span class="badge-note">Confirm with school</span></td></tr>
-              <tr><td>Middle / Secondary</td><td>To be confirmed</td><td><span class="badge-note">Confirm with school</span></td></tr>
+              <tr><td>Pre-Primary / Foundational</td><td>Pre, LKG, UKG</td><td><span class="badge-note">Active</span></td></tr>
+              <tr><td>Middle</td><td>Grade 1 - Grade 8</td><td><span class="badge-note">Active</span></td></tr>
+              {% comment %} <tr><td>Middle / Secondary</td><td>Grade 11 - Grade 12</td><td><span class="badge-note">Confirm with school</span></td></tr> {% endcomment %}
             </tbody>
           </table>
         </div>
-        <div class="info-note">
-          <strong>Important:</strong> Do not publish class ranges, board affiliation, or curriculum claims until the school confirms them.
+        <div class="info-note mb-24">
+          <strong>Special Classes:</strong> Special Coaching classes are provided to 9th and 10th class students with all the further supports with academics.
         </div>
       </div>
     </section>
@@ -106,20 +104,20 @@
         <div class="section-head">
           <p class="eyebrow">FAQ</p>
           <h2>Academic Questions</h2>
-          <p>General answers are shown below. For school-specific details, please contact the office.</p>
+          <p>General answers are shown below.</p>
         </div>
         <div class="faq-list">
           <div class="faq-item">
-            <button class="faq-q" aria-expanded="false" aria-controls="faq-a1" id="faq-q1">Which classes are offered at the school?</button>
-            <div class="faq-a" id="faq-a1" role="region" aria-labelledby="faq-q1" hidden><p>Class offerings should be confirmed directly with the school office. Please use the contact page to get the latest information.</p></div>
+            <button class="faq-q" aria-expanded="false" aria-controls="faq-a1" id="faq-q1">What subjects are taught at the school?</button>
+            <div class="faq-a" id="faq-a1" role="region" aria-labelledby="faq-q1" hidden><p>We provide a well-rounded academic curriculum covering core subjects such as English, Mathematics, Science, Social Studies, and Hindi, along with activities that support students' overall development.</p></div>
           </div>
           <div class="faq-item">
-            <button class="faq-q" aria-expanded="false" aria-controls="faq-a2" id="faq-q2">Which board or curriculum does the school follow?</button>
-            <div class="faq-a" id="faq-a2" role="region" aria-labelledby="faq-q2" hidden><p>Board affiliation and curriculum details should be confirmed by the school before being published. Please contact the school for accurate information.</p></div>
+            <button class="faq-q" aria-expanded="false" aria-controls="faq-a2" id="faq-q2">How does the school support students who need extra academic help?</button>
+            <div class="faq-a" id="faq-a2" role="region" aria-labelledby="faq-q2" hidden><p>Teachers provide individual attention, regular assessments, and additional guidance to help students understand difficult topics and improve their academic performance.</p></div>
           </div>
           <div class="faq-item">
-            <button class="faq-q" aria-expanded="false" aria-controls="faq-a3" id="faq-q3">How can parents know about student progress?</button>
-            <div class="faq-a" id="faq-a3" role="region" aria-labelledby="faq-q3" hidden><p>The school can share its process for assessments, report cards, and parent communication. Please contact the school office for details.</p></div>
+            <button class="faq-q" aria-expanded="false" aria-controls="faq-a3" id="faq-q3">How are students' academic performances evaluated?</button>
+            <div class="faq-a" id="faq-a3" role="region" aria-labelledby="faq-q3" hidden><p>Students' progress is evaluated through periodic tests, classroom activities, homework, assignments, and examinations to monitor their understanding and learning progress.</p></div>
           </div>
         </div>
       </div>

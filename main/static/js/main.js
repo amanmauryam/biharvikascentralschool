@@ -229,8 +229,9 @@
         if (firstErr) firstErr.focus();
         return;
       }
-      if (feedback) showFeedback(feedback, 'info', 'This demo form does not send your enquiry. Please contact the school directly using the phone number or email shown on this page.');
-      form.reset();
+      if (feedback) showFeedback(feedback, 'info', 'Form is submitted successfully');
+      form.submit();
+    
     });
   });
 })();
